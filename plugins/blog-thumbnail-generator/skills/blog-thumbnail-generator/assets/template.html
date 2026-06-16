@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>블로그 썸네일</title>
+<!--
+  블로그 썸네일 템플릿 (1:1, 1000×1000 → 2× 렌더로 2000×2000 PNG)
+
+  채워야 할 4가지:
+    1) 이미지  → 렌더 스크립트(shoot.mjs)가 .photo 에 자동 주입 (HTML 수정 불필요)
+    2) 카테고리 → 아래 [[CATEGORY]]  (예: 맛집)
+    3) 주제/키워드 → 아래 [[KEYWORD]] (예: 와플 → "# 와플"로 표시)
+    4) 제목    → 아래 [[TITLE]] (헤드라인). 강조할 부분만 <span class="hl">로 감싸 하늘색 처리
+
+  색상만 바꾸고 싶으면 :root 의 --accent / --accent-bg 두 값만 수정.
+  레이아웃·여백·타이포는 그대로 두는 게 시리즈 일관성에 좋음.
+-->
+<style>
+  :root{
+    --ink:#101216;          /* 하단 그라데이션/배경 먹색 */
+    --white:#FFFFFF;        /* 본문 텍스트 */
+    --accent:#6CC4F0;       /* 강조 텍스트 + 칩 외곽선 (하늘색) */
+    --accent-bg:#2A93CC;    /* (예비) 채워진 배지 배경 */
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:#222;        /* 화면 미리보기용 프레이밍 (출력엔 영향 없음) */
+    font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+    display:flex;justify-content:center;align-items:flex-start;padding:48px;
+  }
+
+  /* ===== 캔버스: 1:1 (1000×1000) — flex:0 0 auto 가 정사각형 유지의 핵심 ===== */
+  .thumb{
+    position:relative;flex:0 0 auto;
+    width:1000px;height:1000px;overflow:hidden;background:#e6e1d5;
+  }
+
+  /* 사진 — shoot.mjs 가 background-image 로 주입 (파일명 고정 X). 없으면 placeholder 표시 */
+  .photo{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    background-size:cover;background-position:center;background-repeat:no-repeat;
+    color:#9a9384;
+  }
+  .photo .ph-icon{font-size:120px;line-height:1;}
+  .photo .ph-text{margin-top:18px;font-size:30px;font-weight:700;}
+
+  /* 하단 그라데이션 띠 — 텍스트는 사진 본체를 가리지 않는 이 여백대 위에만 올림 */
+  .scrim{
+    position:absolute;left:0;bottom:0;width:100%;height:52%;
+    background:linear-gradient(to top,
+      rgba(16,18,22,.94) 0%, rgba(16,18,22,.86) 30%,
+      rgba(16,18,22,.55) 62%, rgba(16,18,22,0) 100%);
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:0 66px 70px;gap:26px;
+  }
+
+  /* 카테고리 + 키워드 칩 (동일 디자인: 하늘색 외곽선 + 반투명 하늘색 채움) */
+  .meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(108,196,240,.16);
+    border:2px solid var(--accent);color:var(--accent);
+    font-weight:800;font-size:29px;letter-spacing:.01em;
+    padding:11px 24px;border-radius:999px;
+  }
+
+  /* 제목(헤드라인) — 흰색, 강조는 .hl 로 하늘색 */
+  .title{
+    font-weight:900;font-size:88px;line-height:1.12;
+    color:var(--white);letter-spacing:-.015em;
+    text-shadow:0 2px 16px rgba(0,0,0,.45);
+  }
+  .title .hl{color:var(--accent);}
+
+  .label{position:absolute;top:14px;right:14px;z-index:50;background:rgba(0,0,0,.72);
+    color:#fff;font-size:18px;font-weight:700;padding:6px 12px;border-radius:8px;}
+</style>
+</head>
+<body>
+
+  <!-- data-name 으로 출력 PNG 이름이 정해짐 (예: thumb.png) -->
+  <section class="thumb" data-name="thumb">
+    <div class="label">미리보기</div>
+
+    <div class="photo">
+      <div class="ph-icon">📷</div>
+      <div class="ph-text">사진 들어갈 자리</div>
+    </div>
+
+    <div class="scrim">
+      <div class="meta">
+        <span class="chip">[[CATEGORY]]</span>
+        <span class="chip"># [[KEYWORD]]</span>
+      </div>
+      <h1 class="title"><span class="hl">[[TITLE_HL]]</span>[[TITLE_REST]]</h1>
+    </div>
+  </section>
+
+</body>
+</html>

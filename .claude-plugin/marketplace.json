@@ -1,0 +1,14 @@
+{
+  "name": "cyeji-skills",
+  "description": "한국어 콘텐츠 제작용 Claude Code 스킬 모음 (블로그 썸네일 등).",
+  "owner": { "name": "cyeji" },
+  "metadata": { "pluginRoot": "./plugins" },
+  "plugins": [
+    {
+      "name": "blog-thumbnail-generator",
+      "source": "./plugins/blog-thumbnail-generator",
+      "description": "한국어 블로그/SNS 1:1 썸네일 생성 스킬",
+      "version": "1.0.0"
+    }
+  ]
+}

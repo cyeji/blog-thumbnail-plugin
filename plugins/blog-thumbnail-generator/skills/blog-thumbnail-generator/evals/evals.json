@@ -1,0 +1,29 @@
+{
+  "skill_name": "blog-thumbnail-generator",
+  "evals": [
+    {
+      "id": 0,
+      "name": "cafe-waffle-basic",
+      "prompt": "사진 첨부했어. 이걸로 블로그 썸네일 하나 만들어줘. 카테고리는 맛집, 주제는 와플, 제목은 '카페인중독 광교에듀하임'으로 해줘.",
+      "expected_output": "2000x2000 (1:1) PNG. 사진이 정사각형을 가득 채우고 가려지지 않음. 하단에 '맛집' 칩 + '# 와플' 칩, 그 아래 흰색 헤드라인 '카페인중독 광교에듀하임' (일부 하늘색 강조).",
+      "files": ["../blog-thumbnail-generator-workspace/iteration-1/inputs/photo-waffle.jpg"],
+      "assertions": []
+    },
+    {
+      "id": 1,
+      "name": "cafe-bestlist-no-keyword",
+      "prompt": "성수동 카페 글 표지 이미지 만들려고 해. 이 사진 쓰고, 카테고리는 카페, 제목은 '성수동 감성카페 베스트5'로. 정사각형으로 뽑아줘.",
+      "expected_output": "2000x2000 PNG. 카테고리 '카페' 칩 표시. 키워드(주제)를 안 줬으므로 키워드 칩을 합리적으로 처리(생략하거나 제목에서 도출). 제목 '성수동 감성카페 베스트5'가 2줄 내로 들어가고 강조가 의미있는 단어(예: 성수동)에 적용됨.",
+      "files": ["../blog-thumbnail-generator-workspace/iteration-1/inputs/photo-cafe.jpg"],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "name": "travel-jeju",
+      "prompt": "이 여행 사진으로 블로그 썸네일 부탁해. 카테고리 여행, 주제 제주, 제목은 '제주 3박4일 코스'.",
+      "expected_output": "2000x2000 PNG. '여행' 칩 + '# 제주' 칩 + 흰색 헤드라인 '제주 3박4일 코스' (일부 하늘색 강조). 사진 비가림 유지.",
+      "files": ["../blog-thumbnail-generator-workspace/iteration-1/inputs/photo-travel.jpg"],
+      "assertions": []
+    }
+  ]
+}
