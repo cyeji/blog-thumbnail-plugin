@@ -2,6 +2,6 @@
   "name": "blog-thumbnail-generator",
   "description": "사진 1장 + 한국어 텍스트(제목·카테고리·주제)로 1:1 블로그/SNS 썸네일을 만들어 2000×2000 PNG로 렌더. 하늘색+화이트, 하단 그라데이션 밴드의 고정 하우스 디자인.",
   "version": "1.0.0",
-  "author": { "name": "cyeji" },
+  "author": { "name": "blog-plugins" },
   "keywords": ["thumbnail", "블로그", "썸네일", "instagram", "playwright"]
 }

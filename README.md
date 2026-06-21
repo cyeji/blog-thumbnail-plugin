@@ -1,4 +1,4 @@
-# cyeji-skills — Claude Code 플러그인 마켓플레이스
+# blog-plugins — Claude Code 플러그인 마켓플레이스
 
 한국어 콘텐츠 제작용 Claude Code 스킬 모음입니다.
 
@@ -7,8 +7,8 @@
 Claude Code 안에서:
 
 ```
-/plugin marketplace add cyeji/blog-thumbnail-plugin
-/plugin install blog-thumbnail-generator@cyeji-skills
+/plugin marketplace add blog-plugins/blog-thumbnail-plugin
+/plugin install blog-thumbnail-generator@blog-plugins
 ```
 
 설치 후 `/plugin list`로 확인할 수 있습니다.
