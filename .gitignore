@@ -1,3 +1,8 @@
 node_modules/
 img/
 .DS_Store
+.naver-profile/
+post.json
+post.md
+test-img/
+.omc/

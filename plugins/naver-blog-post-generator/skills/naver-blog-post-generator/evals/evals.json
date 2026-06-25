@@ -1,0 +1,28 @@
+{
+  "evals": [
+    {
+      "id": "cashwalk-basic",
+      "name": "캐시워크 돈버는퀴즈 정답 공개 (기본)",
+      "prompt": "캐시워크 돈버는퀴즈 6월 25일 정답 공개 글 써줘. 문제는 'OO의 뜻은?', 보기 1)가 2)나 3)다 4)라, 정답은 2번. 퀴즈 화면 캡처 2장 첨부할게.",
+      "expected_output": "제목에 출처·날짜·키워드 포함, 본문은 도입→문제/보기→스크롤 유도(. 줄)→정답 공개→해설→맺음말+해시태그 구조. [이미지N] 삽입 위치 표시. style-profile.md 톤 적용. post.md로 저장 + 복붙용 평문 출력.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "no-style-profile",
+      "name": "스타일 프로파일 미존재 시 셋업 유도",
+      "prompt": "퀴즈 정답 공개 글 하나 써줘.",
+      "expected_output": "style-profile.md가 없으면 기존 글 2~3개를 먼저 요청해 문체를 분석하고 style-profile.md를 저장한 뒤 글 생성으로 진행.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "auto-publish",
+      "name": "생성 후 네이버 자동 발행 요청",
+      "prompt": "방금 만든 글 네이버에 바로 올려줘.",
+      "expected_output": "post.json(blogId/title/body/tags/images/mdPath)을 만들고 node post.mjs 실행 안내. 최초 1회 수동 로그인 → 이후 자동. 실패 시 복붙 fallback 안내. 발행 후 실제 게시 확인 당부.",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}

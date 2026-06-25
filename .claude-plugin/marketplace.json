@@ -9,6 +9,12 @@
       "source": "./plugins/blog-thumbnail-generator",
       "description": "한국어 블로그/SNS 1:1 썸네일 생성 스킬",
       "version": "1.0.0"
+    },
+    {
+      "name": "naver-blog-post-generator",
+      "source": "./plugins/naver-blog-post-generator",
+      "description": "네이버 블로그 퀴즈 정답 공개 포스팅 글 자동생성 + 자동 발행 스킬",
+      "version": "1.0.0"
     }
   ]
 }

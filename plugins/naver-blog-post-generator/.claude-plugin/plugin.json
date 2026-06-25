@@ -1,0 +1,7 @@
+{
+  "name": "naver-blog-post-generator",
+  "description": "사진 + 퀴즈 정보(문제·보기·정답·출처)로 네이버 블로그 '퀴즈 정답 공개' 포스팅 글을 내 문체로 자동 생성. 복붙용 평문 + 이미지 삽입 위치를 만들고, Playwright 영속 세션으로 네이버 자동 발행까지 시도(실패 시 복붙 fallback).",
+  "version": "1.0.0",
+  "author": { "name": "blog-plugins" },
+  "keywords": ["naver", "블로그", "포스팅", "퀴즈정답", "캐시워크", "playwright"]
+}
